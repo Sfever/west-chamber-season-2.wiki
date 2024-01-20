@@ -15,16 +15,20 @@ svn checkout http://west-chamber-season-2.googlecode.com/svn/trunk/ west-chamber
 安装libpcap库后进入目录后直接make
 
 在中转服务器上执行：
+
 ./wcs2_fwd 12345
 
 在客户端上执行：
 阻止路由器发来的“ttl exceeded”消息
+
 sudo iptables -t filter -I INPUT -p icmp --icmp-type ttl-exceeded -j DROP
 
 将发出数据的TTL设置为5，不会到达GFW
+
 sudo iptables -t mangle -I OUTPUT -d 被封锁的IP地址 -j TTL --ttl-set 5
 
 把包搞小一点，才能塞进一个UDP包
+
 sudo ifconfig eth0 mtu 1300
 
 ./wcs2_cli eth0 客户端的公网IP地址 中转服务器的IP地址 12345
